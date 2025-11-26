@@ -17,14 +17,14 @@
         <div class="slides">
             <!-- Title Slide -->
             <section>
-                <h1>研究紹介 + Tutorial</h1>
-                <p class="subtitle">Day1 & Day2</p>
-                <p style="margin-top: 2em; color: #94a3b8;">プログラミング言語・仮想機械研究入門</p>
+                <h1>電子情報ゼミナール: RPython/PyPy 入門</h1>
+                <!-- <p class="subtitle">Day1 & Day2</p> -->
+                <p style="color: #94a3b8;">プログラミング言語・仮想機械研究入門</p>
             </section>
 
             <!-- Goal Slide -->
             <section>
-                <h2>🎯 今回の目標</h2>
+                <h2>🎯 目標</h2>
                 <div class="highlight-box">
                     <p class="goal-text">応用研究（画像処理）と基礎研究（PL/VM）の<br>違いについて理解する</p>
                 </div>
@@ -131,7 +131,7 @@
             <section>
                 <h2>言語実現フレームワークとは？</h2>
                 <div class="highlight-box">
-                    <p>インタプリタを書くだけで<br><strong style="color: var(--accent-cyan);">高性能なJITコンパイラが自動生成</strong>される仕組み</p>
+                    <p>インタプリタを書くだけで<br><strong style="color: var(--accent-cyan);">高性能なJITコンパイラを自動生成</strong>する仕組み</p>
                 </div>
                 <div class="diagram-container" style="margin-top: 1em;">
                     <svg viewBox="0 0 800 220" style="width: 100%; max-width: 750px;">
@@ -180,7 +180,7 @@
                             <rect x="235" y="30" width="200" height="140" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
                             <text x="335" y="65" text-anchor="middle" fill="#a78bfa" font-size="22" font-weight="bold">RPython Toolchain</text>
                             <text x="335" y="95" text-anchor="middle" fill="#94a3b8" font-size="20">型推論</text>
-                            <text x="335" y="120" text-anchor="middle" fill="#94a3b8" font-size="20">トレーシングJIT生成</text>
+                            <text x="335" y="120" text-anchor="middle" fill="#94a3b8" font-size="20">tracing JIT生成</text>
                             <text x="335" y="145" text-anchor="middle" fill="#94a3b8" font-size="20">GC挿入</text>
 
                             <!-- Arrow -->
@@ -188,7 +188,7 @@
 
                             <!-- Output -->
                             <rect x="490" y="50" width="160" height="100" rx="10" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
-                            <text x="570" y="95" text-anchor="middle" fill="#22d3ee" font-size="24" font-weight="bold">高速VM</text>
+                            <text x="570" y="95" text-anchor="middle" fill="#22d3ee" font-size="24" font-weight="bold">VM</text>
                             <text x="570" y="125" text-anchor="middle" fill="#94a3b8" font-size="20">(JIT付き)</text>
 
                             <!-- PyPy example -->
@@ -253,7 +253,7 @@
                             </defs>
                         </svg>
                     </div>
-                    <p class="small-text">💡 キーワード：Self-optimizing AST、@Specialization、Polyglot</p>
+                    <p class="small-text">💡 キーワード：Self-optimizing AST、Polyglot</p>
                 </div>
             </section>
 
@@ -344,30 +344,12 @@
                     <ul>
                         <li>BFインタプリタのJITコンパイラを最適化する</li>
                         <li>トレースログの確認（<code>PYPYLOG=jit-log-opt:logfile</code>）</li>
-                        <li>最適化パターン：<code>[-]</code>（set 0）、<code>[->>>+<<<]</code>（add n）</li>
+                        <li>最適化</li>
                         <li>または <a href="https://doc.pypy.org/en/latest/extradoc.html" style="color: var(--accent-green);">PyPyの論文</a>を読む</li>
                     </ul>
                 </div>
                 <p style="margin-top: 1em; color: var(--accent-cyan);">
                     🎯 ゴール：トレースを読み解き、最適化を実践する
-                </p>
-            </section>
-
-            <!-- Support -->
-            <section>
-                <h2>🙋 サポートについて</h2>
-                <div class="highlight-box">
-                    <p>Tutorial でわからないところがあれば<br>遠慮なく質問してください！</p>
-                </div>
-                <ul style="margin-top: 1em;">
-                    <li>環境構築のトラブル（Python 2、pyenv等）</li>
-                    <li>RPython の制約・エラーの解決</li>
-                    <li><code>rpython</code> 変換時のエラー</li>
-                    <li>JITヒント（green/red）の意味</li>
-                    <li>トレースログの読み方</li>
-                </ul>
-                <p style="margin-top: 1.5em; font-size: 0.9em; color: #94a3b8;">
-                    基礎研究は最初は難しく感じますが、<br>一緒に進めていきましょう 💪
                 </p>
             </section>
 
@@ -380,11 +362,7 @@
                     <li><strong style="color: var(--accent-orange);">RPython/PyPy</strong>：メタトレーシングJIT</li>
                     <li>Tutorial：<strong>BFインタプリタ</strong>を実装しながら学ぶ</li>
                 </ul>
-                <div class="highlight-box" style="margin-top: 1.5em;">
-                    <p style="font-size: 1.1em;">Let's get started! 🚀</p>
-                </div>
             </section>
-
         </div>
     </div>
 
