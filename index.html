@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究紹介 + Tutorial (Day1, Day2)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/night.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Title Slide -->
+            <section>
+                <h1>研究紹介 + Tutorial</h1>
+                <p class="subtitle">Day1 & Day2</p>
+                <p style="margin-top: 2em; color: #94a3b8;">プログラミング言語・仮想機械研究入門</p>
+            </section>
+
+            <!-- Goal Slide -->
+            <section>
+                <h2>🎯 今回の目標</h2>
+                <div class="highlight-box">
+                    <p class="goal-text">応用研究（画像処理）と基礎研究（PL/VM）の<br>違いについて理解する</p>
+                </div>
+                <ul style="margin-top: 1.5em;">
+                    <li>PL / VM 研究の概観を知る</li>
+                    <li>言語実現フレームワークの技術を理解する</li>
+                    <li>Tutorial を通じて実践的な感覚を掴む</li>
+                </ul>
+            </section>
+
+            <!-- Research Comparison -->
+            <section>
+                <h2>応用研究 vs 基礎研究</h2>
+                <div class="comparison-grid">
+                    <div class="comparison-box applied">
+                        <h3>🖼️ 応用研究（例：画像処理）</h3>
+                        <ul>
+                            <li>特定ドメインの問題解決</li>
+                            <li>既存技術の組み合わせ・改良</li>
+                            <li>評価：精度・速度・ユーザビリティ</li>
+                            <li>成果物：アプリ・システム</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-box fundamental">
+                        <h3>⚙️ 基礎研究（PL/VM）</h3>
+                        <ul>
+                            <li>プログラム実行の根本を扱う</li>
+                            <li>新しい抽象化・理論の構築</li>
+                            <li>評価：汎用性・表現力・性能</li>
+                            <li>成果物：言語・コンパイラ・VM</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PL/VM Research Overview -->
+            <section>
+                <h2>PL（プログラミング言語）研究とは？</h2>
+                <div class="diagram-container">
+                    <svg viewBox="0 0 900 420" style="width: 100%; max-width: 850px;">
+                        <!-- PL Research outer box -->
+                        <rect x="20" y="55" width="860" height="340" rx="16" fill="rgba(34, 211, 238, 0.05)" stroke="#22d3ee" stroke-width="2" stroke-dasharray="8,4"/>
+                        <text x="450" y="35" text-anchor="middle" fill="#22d3ee" font-size="28" font-weight="bold">PL（Programming Language）研究</text>
+
+                        <!-- Source Code -->
+                        <rect x="45" y="140" width="160" height="100" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+                        <text x="125" y="190" text-anchor="middle" fill="#a78bfa" font-size="24" font-weight="bold">ソースコード</text>
+                        <text x="125" y="220" text-anchor="middle" fill="#94a3b8" font-size="20">.py, .rb, .js</text>
+
+                        <!-- Arrow 1 -->
+                        <path d="M 210 190 L 255 190" stroke="#4ade80" stroke-width="4" marker-end="url(#arrowhead)"/>
+
+                        <!-- Parser/Compiler -->
+                        <rect x="260" y="140" width="160" height="100" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+                        <text x="340" y="180" text-anchor="middle" fill="#a78bfa" font-size="24" font-weight="bold">パーサ</text>
+                        <text x="340" y="210" text-anchor="middle" fill="#a78bfa" font-size="24" font-weight="bold">コンパイラ</text>
+
+                        <!-- Arrow 2 -->
+                        <path d="M 425 190 L 470 190" stroke="#4ade80" stroke-width="4" marker-end="url(#arrowhead)"/>
+
+                        <!-- VM Research inner box -->
+                        <rect x="475" y="90" width="385" height="280" rx="12" fill="rgba(251, 146, 60, 0.08)" stroke="#fb923c" stroke-width="2"/>
+                        <text x="667" y="125" text-anchor="middle" fill="#fb923c" font-size="24" font-weight="bold">VM（Virtual Machine）研究</text>
+
+                        <!-- VM / Runtime -->
+                        <rect x="495" y="150" width="165" height="100" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+                        <text x="577" y="195" text-anchor="middle" fill="#fb923c" font-size="24" font-weight="bold">VM / Runtime</text>
+                        <text x="577" y="225" text-anchor="middle" fill="#94a3b8" font-size="18">インタプリタ・JIT</text>
+
+                        <!-- Arrow 3 -->
+                        <path d="M 665 200 L 710 200" stroke="#4ade80" stroke-width="4" marker-end="url(#arrowhead)"/>
+
+                        <!-- Execution -->
+                        <rect x="715" y="150" width="125" height="100" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+                        <text x="777" y="195" text-anchor="middle" fill="#4ade80" font-size="24" font-weight="bold">実行結果</text>
+                        <text x="777" y="225" text-anchor="middle" fill="#94a3b8" font-size="18">高速・正確</text>
+
+                        <!-- VM Research topics -->
+                        <text x="577" y="285" text-anchor="middle" fill="#fb923c" font-size="18">JITコンパイル</text>
+                        <text x="577" y="310" text-anchor="middle" fill="#fb923c" font-size="18">GC・メモリ管理</text>
+                        <text x="777" y="285" text-anchor="middle" fill="#94a3b8" font-size="18">ベンチマーク</text>
+                        <text x="777" y="310" text-anchor="middle" fill="#94a3b8" font-size="18">性能評価</text>
+
+                        <!-- PL Research topics (outside VM) -->
+                        <text x="125" y="275" text-anchor="middle" fill="#a78bfa" font-size="18">言語設計</text>
+                        <text x="125" y="300" text-anchor="middle" fill="#a78bfa" font-size="18">構文・意味論</text>
+                        <text x="340" y="275" text-anchor="middle" fill="#a78bfa" font-size="18">型システム</text>
+                        <text x="340" y="300" text-anchor="middle" fill="#a78bfa" font-size="18">静的解析・最適化</text>
+
+                        <!-- Legend -->
+                        <text x="250" y="370" text-anchor="middle" fill="#94a3b8" font-size="20">💡 VM研究はPL研究の一部（実行時の振る舞いに焦点）</text>
+
+                        <!-- Arrow marker -->
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#4ade80"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- What is Language Implementation Framework -->
+            <section>
+                <h2>言語実現フレームワークとは？</h2>
+                <div class="highlight-box">
+                    <p>インタプリタを書くだけで<br><strong style="color: var(--accent-cyan);">高性能なJITコンパイラが自動生成</strong>される仕組み</p>
+                </div>
+                <div class="diagram-container" style="margin-top: 1em;">
+                    <svg viewBox="0 0 800 220" style="width: 100%; max-width: 750px;">
+                        <!-- Traditional approach -->
+                        <text x="190" y="30" text-anchor="middle" fill="#fb923c" font-size="26" font-weight="bold">従来のアプローチ</text>
+                        <rect x="45" y="55" width="140" height="70" rx="8" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+                        <text x="115" y="98" text-anchor="middle" fill="#e2e8f0" font-size="22">インタプリタ</text>
+                        <text x="205" y="90" fill="#94a3b8" font-size="32">+</text>
+                        <rect x="225" y="55" width="140" height="70" rx="8" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+                        <text x="295" y="98" text-anchor="middle" fill="#e2e8f0" font-size="22">JIT（手書き）</text>
+                        <text x="190" y="155" text-anchor="middle" fill="#94a3b8" font-size="22">→ 開発コスト大</text>
+
+                        <!-- Framework approach -->
+                        <text x="610" y="30" text-anchor="middle" fill="#4ade80" font-size="26" font-weight="bold">フレームワーク活用</text>
+                        <rect x="445" y="55" width="140" height="70" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+                        <text x="515" y="98" text-anchor="middle" fill="#e2e8f0" font-size="22">インタプリタ</text>
+                        <text x="605" y="95" fill="#4ade80" font-size="32">→</text>
+                        <rect x="625" y="55" width="150" height="70" rx="8" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+                        <text x="700" y="85" text-anchor="middle" fill="#22d3ee" font-size="20">フレームワーク</text>
+                        <text x="700" y="110" text-anchor="middle" fill="#22d3ee" font-size="20">JIT自動生成</text>
+                        <text x="610" y="155" text-anchor="middle" fill="#4ade80" font-size="22">→ 開発コスト小！</text>
+
+                        <!-- Divider -->
+                        <line x1="410" y1="15" x2="410" y2="170" stroke="#475569" stroke-width="2" stroke-dasharray="8,5"/>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- RPython/PyPy -->
+            <section>
+                <h2>RPython / PyPy</h2>
+                <div class="framework-card">
+                    <h3><span class="badge python">Python</span> メタトレーシングJIT</h3>
+                    <div class="diagram-container" style="margin: 0.5em 0;">
+                        <svg viewBox="0 0 800 220" style="width: 100%; max-width: 750px;">
+                            <!-- RPython code -->
+                            <rect x="20" y="50" width="160" height="100" rx="10" fill="#1e293b" stroke="#3776ab" stroke-width="2"/>
+                            <text x="100" y="95" text-anchor="middle" fill="#3776ab" font-size="24" font-weight="bold">インタプリタ</text>
+                            <text x="100" y="125" text-anchor="middle" fill="#94a3b8" font-size="20">(RPython)</text>
+
+                            <!-- Arrow -->
+                            <path d="M 185 100 L 230 100" stroke="#a78bfa" stroke-width="3" marker-end="url(#arrow2)"/>
+                            <text x="207" y="85" text-anchor="middle" fill="#a78bfa" font-size="20">変換</text>
+
+                            <!-- Translation -->
+                            <rect x="235" y="30" width="200" height="140" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+                            <text x="335" y="65" text-anchor="middle" fill="#a78bfa" font-size="22" font-weight="bold">RPython Toolchain</text>
+                            <text x="335" y="95" text-anchor="middle" fill="#94a3b8" font-size="20">型推論</text>
+                            <text x="335" y="120" text-anchor="middle" fill="#94a3b8" font-size="20">トレーシングJIT生成</text>
+                            <text x="335" y="145" text-anchor="middle" fill="#94a3b8" font-size="20">GC挿入</text>
+
+                            <!-- Arrow -->
+                            <path d="M 440 100 L 485 100" stroke="#a78bfa" stroke-width="3" marker-end="url(#arrow2)"/>
+
+                            <!-- Output -->
+                            <rect x="490" y="50" width="160" height="100" rx="10" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+                            <text x="570" y="95" text-anchor="middle" fill="#22d3ee" font-size="24" font-weight="bold">高速VM</text>
+                            <text x="570" y="125" text-anchor="middle" fill="#94a3b8" font-size="20">(JIT付き)</text>
+
+                            <!-- PyPy example -->
+                            <rect x="670" y="30" width="115" height="140" rx="10" fill="rgba(34, 211, 238, 0.1)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4"/>
+                            <text x="727" y="65" text-anchor="middle" fill="#22d3ee" font-size="20">例: PyPy</text>
+                            <text x="727" y="100" text-anchor="middle" fill="#4ade80" font-size="20">CPythonの</text>
+                            <text x="727" y="125" text-anchor="middle" fill="#4ade80" font-size="20">約4倍速</text>
+
+                            <defs>
+                                <marker id="arrow2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#a78bfa"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <p class="small-text">💡 キーワード：メタトレーシング、部分評価、ヒント（promote, jit_merge_point）</p>
+                </div>
+            </section>
+
+            <!-- Truffle/GraalVM -->
+            <section>
+                <h2>Truffle / GraalVM</h2>
+                <div class="framework-card">
+                    <h3><span class="badge java">Java</span> 部分評価ベースJIT</h3>
+                    <div class="diagram-container" style="margin: 0.5em 0;">
+                        <svg viewBox="0 0 800 220" style="width: 100%; max-width: 750px;">
+                            <!-- AST Interpreter -->
+                            <rect x="20" y="50" width="160" height="100" rx="10" fill="#1e293b" stroke="#f89820" stroke-width="2"/>
+                            <text x="100" y="90" text-anchor="middle" fill="#f89820" font-size="22" font-weight="bold">AST Interpreter</text>
+                            <text x="100" y="120" text-anchor="middle" fill="#94a3b8" font-size="18">(Java + アノテーション)</text>
+
+                            <!-- Arrow -->
+                            <path d="M 185 100 L 230 100" stroke="#fb923c" stroke-width="3" marker-end="url(#arrow3)"/>
+
+                            <!-- Truffle -->
+                            <rect x="235" y="30" width="200" height="140" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+                            <text x="335" y="65" text-anchor="middle" fill="#fb923c" font-size="22" font-weight="bold">Truffle Framework</text>
+                            <text x="335" y="95" text-anchor="middle" fill="#94a3b8" font-size="20">AST書き換え</text>
+                            <text x="335" y="120" text-anchor="middle" fill="#94a3b8" font-size="20">Speculation</text>
+                            <text x="335" y="145" text-anchor="middle" fill="#94a3b8" font-size="20">部分評価</text>
+
+                            <!-- Arrow -->
+                            <path d="M 440 100 L 485 100" stroke="#fb923c" stroke-width="3" marker-end="url(#arrow3)"/>
+
+                            <!-- Graal -->
+                            <rect x="490" y="50" width="160" height="100" rx="10" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+                            <text x="570" y="95" text-anchor="middle" fill="#22d3ee" font-size="24" font-weight="bold">Graal JIT</text>
+                            <text x="570" y="125" text-anchor="middle" fill="#94a3b8" font-size="20">最適化コンパイル</text>
+
+                            <!-- Languages -->
+                            <rect x="670" y="25" width="115" height="160" rx="10" fill="rgba(34, 211, 238, 0.1)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4"/>
+                            <text x="727" y="55" text-anchor="middle" fill="#22d3ee" font-size="18">実装言語例:</text>
+                            <text x="727" y="85" text-anchor="middle" fill="#e2e8f0" font-size="18">TruffleRuby</text>
+                            <text x="727" y="110" text-anchor="middle" fill="#e2e8f0" font-size="18">GraalPython</text>
+                            <text x="727" y="135" text-anchor="middle" fill="#e2e8f0" font-size="18">GraalJS</text>
+                            <text x="727" y="160" text-anchor="middle" fill="#e2e8f0" font-size="18">SimpleLanguage</text>
+
+                            <defs>
+                                <marker id="arrow3" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#fb923c"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <p class="small-text">💡 キーワード：Self-optimizing AST、@Specialization、Polyglot</p>
+                </div>
+            </section>
+
+            <!-- Comparison -->
+            <section>
+                <h2>RPython vs Truffle 比較</h2>
+                <div class="diagram-container">
+                    <svg viewBox="0 0 800 340" style="width: 100%; max-width: 750px;">
+                        <!-- Header -->
+                        <rect x="240" y="10" width="220" height="45" rx="6" fill="#3776ab"/>
+                        <text x="350" y="42" text-anchor="middle" fill="white" font-size="24" font-weight="bold">RPython/PyPy</text>
+
+                        <rect x="480" y="10" width="220" height="45" rx="6" fill="#f89820"/>
+                        <text x="590" y="42" text-anchor="middle" fill="black" font-size="24" font-weight="bold">Truffle/GraalVM</text>
+
+                        <!-- Rows -->
+                        <text x="115" y="95" text-anchor="middle" fill="#7dd3fc" font-size="22">JIT方式</text>
+                        <text x="350" y="95" text-anchor="middle" fill="#e2e8f0" font-size="22">メタトレーシング</text>
+                        <text x="590" y="95" text-anchor="middle" fill="#e2e8f0" font-size="22">部分評価</text>
+
+                        <line x1="50" y1="115" x2="750" y2="115" stroke="#334155" stroke-width="1"/>
+
+                        <text x="115" y="155" text-anchor="middle" fill="#7dd3fc" font-size="22">記述言語</text>
+                        <text x="350" y="155" text-anchor="middle" fill="#e2e8f0" font-size="20">RPython (Python subset)</text>
+                        <text x="590" y="155" text-anchor="middle" fill="#e2e8f0" font-size="22">Java</text>
+
+                        <line x1="50" y1="175" x2="750" y2="175" stroke="#334155" stroke-width="1"/>
+
+                        <text x="115" y="215" text-anchor="middle" fill="#7dd3fc" font-size="22">インタプリタ</text>
+                        <text x="350" y="215" text-anchor="middle" fill="#e2e8f0" font-size="22">バイトコード</text>
+                        <text x="590" y="215" text-anchor="middle" fill="#e2e8f0" font-size="20">AST (+ Bytecode DSL)</text>
+
+                        <line x1="50" y1="235" x2="750" y2="235" stroke="#334155" stroke-width="1"/>
+
+                        <text x="115" y="275" text-anchor="middle" fill="#7dd3fc" font-size="22">特徴</text>
+                        <text x="350" y="275" text-anchor="middle" fill="#e2e8f0" font-size="20">シンプル・学習しやすい</text>
+                        <text x="590" y="275" text-anchor="middle" fill="#e2e8f0" font-size="20">Polyglot・エコシステム</text>
+
+                        <line x1="50" y1="295" x2="750" y2="295" stroke="#334155" stroke-width="1"/>
+
+                        <text x="115" y="330" text-anchor="middle" fill="#7dd3fc" font-size="22">代表例</text>
+                        <text x="350" y="330" text-anchor="middle" fill="#e2e8f0" font-size="20">PyPy, Pycket, Pixie</text>
+                        <text x="590" y="330" text-anchor="middle" fill="#e2e8f0" font-size="20">TruffleRuby, GraalJS</text>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Day 1 Tutorial -->
+            <section>
+                <h2>📘 Day 1 Tutorial</h2>
+                <div class="day-card">
+                    <h3>RPython入門・BFインタプリタ実装</h3>
+                    <ul>
+                        <li>PyPy/RPython の環境構築</li>
+                        <li>Brainfuck（BF）言語の理解</li>
+                        <li>RPython で BF インタプリタを実装</li>
+                        <li>RPython Toolchain による変換（translate.py）</li>
+                        <li>実行可能バイナリの生成と動作確認</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 1em; color: var(--accent-cyan);">
+                    🎯 ゴール：RPythonで動くインタプリタを作り、変換する
+                </p>
+            </section>
+
+            <!-- Day 2 Tutorial -->
+            <section>
+                <h2>📗 Day 2 Tutorial</h2>
+                <div class="day-card">
+                    <h3>JITコンパイラの追加</h3>
+                    <ul>
+                        <li><a href="https://pypy.org/posts/2011/04/tutorial-part-2-adding-jit-8121732841568309472.html" style="color: var(--accent-green);">Part 2: Adding a JIT</a> を読む</li>
+                        <li>JITヒント（<code>jit_merge_point</code>, <code>green</code>, <code>red</code>）の理解</li>
+                        <li><code>--opt=jit</code> オプションで JIT 付きバイナリを生成</li>
+                        <li>JIT の効果を測定・比較</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 1em; color: var(--accent-cyan);">
+                    🎯 ゴール：JITコンパイラを追加して高速化を体験する
+                </p>
+            </section>
+
+            <!-- Day 3-4 Tutorial -->
+            <section>
+                <h2>📙 Day 3-4 Tutorial</h2>
+                <div class="day-card">
+                    <h3>最適化と論文読み</h3>
+                    <ul>
+                        <li>BFインタプリタのJITコンパイラを最適化する</li>
+                        <li>トレースログの確認（<code>PYPYLOG=jit-log-opt:logfile</code>）</li>
+                        <li>最適化パターン：<code>[-]</code>（set 0）、<code>[->>>+<<<]</code>（add n）</li>
+                        <li>または <a href="https://doc.pypy.org/en/latest/extradoc.html" style="color: var(--accent-green);">PyPyの論文</a>を読む</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 1em; color: var(--accent-cyan);">
+                    🎯 ゴール：トレースを読み解き、最適化を実践する
+                </p>
+            </section>
+
+            <!-- Support -->
+            <section>
+                <h2>🙋 サポートについて</h2>
+                <div class="highlight-box">
+                    <p>Tutorial でわからないところがあれば<br>遠慮なく質問してください！</p>
+                </div>
+                <ul style="margin-top: 1em;">
+                    <li>環境構築のトラブル（Python 2、pyenv等）</li>
+                    <li>RPython の制約・エラーの解決</li>
+                    <li><code>rpython</code> 変換時のエラー</li>
+                    <li>JITヒント（green/red）の意味</li>
+                    <li>トレースログの読み方</li>
+                </ul>
+                <p style="margin-top: 1.5em; font-size: 0.9em; color: #94a3b8;">
+                    基礎研究は最初は難しく感じますが、<br>一緒に進めていきましょう 💪
+                </p>
+            </section>
+
+            <!-- Summary -->
+            <section>
+                <h2>まとめ</h2>
+                <ul>
+                    <li><strong style="color: var(--accent-cyan);">PL研究</strong>：プログラム実行の根本を扱う基礎研究（VMも含む）</li>
+                    <li><strong style="color: var(--accent-purple);">言語実現フレームワーク</strong>：インタプリタ→JIT自動生成</li>
+                    <li><strong style="color: var(--accent-orange);">RPython/PyPy</strong>：メタトレーシングJIT</li>
+                    <li>Tutorial：<strong>BFインタプリタ</strong>を実装しながら学ぶ</li>
+                </ul>
+                <div class="highlight-box" style="margin-top: 1.5em;">
+                    <p style="font-size: 1.1em;">Let's get started! 🚀</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            center: true,
+            width: 1200,
+            height: 700,
+            margin: 0.1
+        });
+    </script>
+</body>
+</html>
